@@ -26,7 +26,7 @@ function recordLocal(key, correct, assisted, conf) {
 /* ======================= CLASS STATS (anonymous counters) =======================
    Test mode: counters live on this device only, so the Insights page works before Firebase is connected.
    Live mode: set FIREBASE_URL (see README) and counters go to /review/{grade}/{unit}/{itemId}. No student identifier is ever sent. */
-const FIREBASE_URL = '';      // e.g. 'https://YOUR-DATABASE.firebaseio.com' (set during setup)
+const FIREBASE_URL = 'https://review-counters-default-rtdb.firebaseio.com';      // e.g. 'https://YOUR-DATABASE.firebaseio.com' (set during setup)
 const LIVE = !!FIREBASE_URL;
 let CLASS = {};               // { key: [attempts, misses] }
 function loadClassLocal() { try { const raw = lsGet(CLASS_KEY); CLASS = raw ? JSON.parse(raw) : {}; } catch (e) { CLASS = {}; } }

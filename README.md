@@ -49,10 +49,12 @@ node tests/test_bank.js        # every question: 4 choices, one key, answers rec
 node tests/test_codes.js       # save-code round trips, typos, wrong unit
 node tests/test_privacy.js     # privacy scan of every file
 ORIGINALS=/path/to/your/originals node tests/test_duplicates.js   # compare with your own tests (keep those OFF this repo)
-python3 tests/e2e.py           # browser click-through (needs Playwright)
+python3 tests/e2e.py           # browser click-through (needs Playwright). Expects TEST mode: build with FIREBASE_URL = '' first
+python3 tests/test_live.py     # live-counter check against a pretend database (build WITH the FIREBASE_URL set)
 ```
 
 ## Connecting the class counters
+Done for this unit: `FIREBASE_URL` is set to the `review-counters` database. The steps below are for a new database.
 1. In `engine/40-engine.js`, set `FIREBASE_URL` to the Realtime Database URL (or edit `const FIREBASE_URL = '';` directly in the built `index.html`).
 2. Merge the `review` section of `firebase.rules.json` into the existing database rules (do not overwrite rules for other projects) and test them in the Rules Playground. Grade 7 is already allowed.
 3. Rebuild and deploy. Until then the site runs in test mode: Insights counts this device only.
