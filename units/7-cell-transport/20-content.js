@@ -43,7 +43,7 @@ const NOTES = {
     '<b>Hypotonic:</b> less solute outside the cell (like pure water). Water rushes into the cell.',
     '<b>Hypertonic:</b> more solutes in the solution. Water rushes out of the cell.',
     'To name the solution, compare the % solutes <b>outside</b> with the % solutes <b>inside</b> the cell. Example: cell 20% inside, solution 30% outside: more outside, so hypertonic, so water rushes out.',
-    'Examples: pruny fingers (hypotonic), salt water compared to your body (hypertonic), IV fluid (isotonic).',
+    'Examples: salt water compared to your body (hypertonic), IV fluid (isotonic).',
     '<b>Trick:</b> hypo = less, hyper = more (solutes in the solution).'
   ],
   lab: [

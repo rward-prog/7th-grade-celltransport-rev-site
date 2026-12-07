@@ -5,6 +5,7 @@ const UNIT = {
   id: 'cell-transport', grade: 7, codePrefix: 'G7CT',
   title: 'The Cell Membrane and Tonicity',
   subtitle: 'Membranes, mixtures, particles, osmosis, and cellular transport',
+  retired: ['TON-F08'],   // pruny-fingers question, hidden at the teacher's request (ID stays reserved)
   minShow: 10,          // fewer attempts than this: "not enough data yet"
   minTrust: 20,         // about this many attempts and the score is mostly real data
   k: 20,                // prior weight in the difficulty blend

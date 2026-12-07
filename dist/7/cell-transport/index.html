@@ -312,6 +312,7 @@ const UNIT = {
   id: 'cell-transport', grade: 7, codePrefix: 'G7CT',
   title: 'The Cell Membrane and Tonicity',
   subtitle: 'Membranes, mixtures, particles, osmosis, and cellular transport',
+  retired: ['TON-F08'],   // pruny-fingers question, hidden at the teacher's request (ID stays reserved)
   minShow: 10,          // fewer attempts than this: "not enough data yet"
   minTrust: 20,         // about this many attempts and the score is mostly real data
   k: 20,                // prior weight in the difficulty blend
@@ -475,11 +476,13 @@ function lanesSVG(types) {
 /* ======================= QUESTION REGISTRY =======================
    Fixed items (F) are one question each. Templates (T) are skills that make fresh numbers/names each time.
    Every item or skill has a permanent ID. Never rename, renumber, or reuse an ID. */
-const QDEFS = { byKey: {}, order: [] };
+const QDEFS = { byKey: {}, order: [], retired: [] };   // retired = hidden from students but the ID stays reserved forever
 const isExtra = t => t === 'chal' || t === 'sadv';   // ungraded, tracked separately, never in readiness or unit difficulty
 function _add(key, def) {
   if (QDEFS.byKey[key]) throw new Error('Duplicate ID: ' + key);
-  QDEFS.byKey[key] = def; QDEFS.order.push(key);
+  QDEFS.byKey[key] = def;
+  if ((typeof UNIT !== 'undefined' && UNIT.retired || []).indexOf(key) >= 0) { QDEFS.retired.push(key); return; }
+  QDEFS.order.push(key);
 }
 /* F(id, topic, prior, prompt, rightHTML, [[wrongHTML, why],...], explain, {hint}) */
 function F(id, topic, prior, prompt, right, wrongs, explain, opt) {
@@ -1302,7 +1305,7 @@ const NOTES = {
     '<b>Hypotonic:</b> less solute outside the cell (like pure water). Water rushes into the cell.',
     '<b>Hypertonic:</b> more solutes in the solution. Water rushes out of the cell.',
     'To name the solution, compare the % solutes <b>outside</b> with the % solutes <b>inside</b> the cell. Example: cell 20% inside, solution 30% outside: more outside, so hypertonic, so water rushes out.',
-    'Examples: pruny fingers (hypotonic), salt water compared to your body (hypertonic), IV fluid (isotonic).',
+    'Examples: salt water compared to your body (hypertonic), IV fluid (isotonic).',
     '<b>Trick:</b> hypo = less, hyper = more (solutes in the solution).'
   ],
   lab: [

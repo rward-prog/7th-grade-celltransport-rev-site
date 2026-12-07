@@ -2,11 +2,13 @@
 /* ======================= QUESTION REGISTRY =======================
    Fixed items (F) are one question each. Templates (T) are skills that make fresh numbers/names each time.
    Every item or skill has a permanent ID. Never rename, renumber, or reuse an ID. */
-const QDEFS = { byKey: {}, order: [] };
+const QDEFS = { byKey: {}, order: [], retired: [] };   // retired = hidden from students but the ID stays reserved forever
 const isExtra = t => t === 'chal' || t === 'sadv';   // ungraded, tracked separately, never in readiness or unit difficulty
 function _add(key, def) {
   if (QDEFS.byKey[key]) throw new Error('Duplicate ID: ' + key);
-  QDEFS.byKey[key] = def; QDEFS.order.push(key);
+  QDEFS.byKey[key] = def;
+  if ((typeof UNIT !== 'undefined' && UNIT.retired || []).indexOf(key) >= 0) { QDEFS.retired.push(key); return; }
+  QDEFS.order.push(key);
 }
 /* F(id, topic, prior, prompt, rightHTML, [[wrongHTML, why],...], explain, {hint}) */
 function F(id, topic, prior, prompt, right, wrongs, explain, opt) {
